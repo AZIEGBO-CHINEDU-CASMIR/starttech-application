@@ -33,7 +33,7 @@ func TestTokenService(t *testing.T) {
 
 	t.Run("Validate Token - Invalid Signature", func(t *testing.T) {
 		// Create another service with a different key to simulate an invalid signature
-		otherTokenSvc := NewTokenService("a-different-secret-key", expirationHours)
+		otherTokenSvc := NewTokenService("a-different-secret-key-that-is-long-enough-for-testing", expirationHours)
 		token, err := otherTokenSvc.GenerateToken(userID)
 		require.NoError(t, err)
 
@@ -56,3 +56,4 @@ func TestTokenService(t *testing.T) {
 		assert.NoError(t, err, "Validation should succeed even without the Bearer prefix in this context")
 	})
 }
+
